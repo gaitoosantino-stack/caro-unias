@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Codificación y viewport -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>La Coquetería | Estudio de Belleza en Palermo</title>
+  <meta name="description" content="Estudio de uñas y belleza en Palermo. Reservá tu turno por WhatsApp o consultá nuestros servicios de manicuría, pedicuría y más." />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="La Coquetería" />
+  <meta property="og:url"         content="https://lacoqueteria.ar/" />
+  <meta property="og:title"       content="La Coquetería | Estudio de Belleza en Palermo" />
+  <meta property="og:description" content="Estudio de uñas y belleza en Palermo. Reservá tu turno por WhatsApp o consultá nuestros servicios de manicuría, pedicuría y más." />
+  <meta property="og:image"       content="https://lacoqueteria.ar/foto-estudio.jpeg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./pics/isotype.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:    '#1A4D3E',
+            'primary-dark': '#163d31',
+            accent:     '#BA9472',
+            'accent-dark':  '#a07d5f',
+            surface:    '#FAFAFA',
+            ink:        '#1F2937',
+            'ink-soft': '#6B7280',
+          },
+          fontFamily: {
+            display: ['"Cinzel Decorative"', 'serif'],
+            body:    ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #1F2937;
+      background: #fff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Scrollbar ─────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #fff; }
+    ::-webkit-scrollbar-thumb { background: #BA9472; border-radius: 4px; }
+
+    /* ── Drawer ────────────────────────── */
+    #menu-drawer {
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #menu-drawer.open { transform: translateX(0); }
+
+    #menu-overlay {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    #menu-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ── Hamburger animation ────────────── */
+    .hbar { transition: transform 0.25s ease, opacity 0.25s ease, width 0.25s ease; }
+
+    /* ── Gallery hover ──────────────────── */
+    .gallery-cell img {
+      transition: transform 0.45s ease;
+    }
+    .gallery-cell:hover img { transform: scale(1.06); }
+
+    /* ── Card hover ─────────────────────── */
+    .service-card {
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .service-card:hover {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.09);
+      transform: translateY(-3px);
+    }
+
+    /* ── Marquee infinito ───────────────── */
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .animate-scroll {
+      animation: marquee-scroll 40s linear infinite;
+    }
+    .animate-scroll:hover {
+      animation-play-state: paused;
+    }
+
+    /* ── Fade in on scroll ──────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* ── Button accent ──────────────────── */
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: #BA9472;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      padding: 0.9rem 2rem;
+      border-radius: 1rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-accent:hover {
+      background-color: #a07d5f;
+      box-shadow: 0 6px 24px rgba(186, 148, 114, 0.4);
+    }
+    .btn-accent:active { transform: scale(0.97); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: transparent;
+      color: #BA9472;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      padding: 0.875rem 2rem;
+      border-radius: 1rem;
+      border: 1.5px solid #BA9472;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-outline:hover {
+      background-color: #BA9472;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER — sticky, blanco sólido, sombra sutil
+  ═══════════════════════════════════════════ -->
+  <header class="fixed inset-x-0 top-0 z-50 bg-white"
+          style="box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);">
+    <div class="max-w-6xl mx-auto px-5 h-[60px] flex items-center justify-between relative">
+
+      <!-- Hamburger — izquierda -->
+      <button id="menu-btn"
+              class="w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-xl
+                     hover:bg-gray-50 transition-colors -ml-1"
+              aria-label="Abrir menú">
+        <span class="hbar block w-6 h-[2px] bg-ink rounded-full transition-all duration-300" id="b1"></span>
+        <span class="hbar block w-6 h-[2px] bg-ink rounded-full transition-all duration-300" id="b2"></span>
+        <span class="hbar block w-6 h-[2px] bg-ink rounded-full transition-all duration-300" id="b3"></span>
+      </button>
+
+      <!-- Logo — centrado absolutamente -->
+      <a href="#"
+         class="absolute left-1/2 -translate-x-1/2 flex items-center">
+        <img src="./pics/logo.svg"
+             alt="La Coquetería"
+             class="h-8 w-auto object-contain"
+             draggable="false" />
+      </a>
+
+      <!-- Instagram + WhatsApp — derecha -->
+      <div class="flex items-center gap-1 -mr-1">
+        <a href="https://www.instagram.com/lacoqueteria.estudio"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Instagram"
+           class="w-10 h-10 flex items-center justify-center rounded-xl
+                  hover:bg-pink-50 transition-colors">
+          <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a href="https://wa.me/5491168786603"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Contactar por WhatsApp"
+           class="w-10 h-10 flex items-center justify-center rounded-xl
+                  hover:bg-green-50 transition-colors">
+          <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Overlay del drawer ── -->
+  <div id="menu-overlay"
+       class="fixed inset-0 z-40 bg-black/40"></div>
+
+  <!-- ── Drawer menu ── -->
+  <nav id="menu-drawer"
+       class="fixed left-0 top-0 bottom-0 z-50 w-72 bg-white flex flex-col"
+       style="box-shadow: 4px 0 32px rgba(0,0,0,0.12);">
+
+    <!-- Header del drawer -->
+    <div class="h-[60px] flex items-center justify-between px-5"
+         style="border-bottom: 1px solid #f3f4f6;">
+      <img src="./pics/isotype.svg"
+           alt="La Coquetería"
+           class="h-7 w-auto object-contain"
+           draggable="false" />
+      <button id="close-btn" aria-label="Cerrar menú"
+              class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
+        <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Links -->
+    <div class="flex flex-col px-4 py-6 gap-1 flex-1">
+      <a href="#menu-servicios"
+         class="drawer-link flex items-center gap-3 px-3 py-3.5 rounded-xl text-ink font-medium text-sm
+                hover:bg-surface transition-colors">
+        <span class="w-2 h-2 rounded-full bg-accent flex-shrink-0"></span>
+        Servicios
+      </a>
+      <a href="#galeria"
+         class="drawer-link flex items-center gap-3 px-3 py-3.5 rounded-xl text-ink font-medium text-sm
+                hover:bg-surface transition-colors">
+        <span class="w-2 h-2 rounded-full bg-accent flex-shrink-0"></span>
+        Galería
+      </a>
+      <a href="#ubi"
+         class="drawer-link flex items-center gap-3 px-3 py-3.5 rounded-xl text-ink font-medium text-sm
+                hover:bg-surface transition-colors">
+        <span class="w-2 h-2 rounded-full bg-accent flex-shrink-0"></span>
+        Ubicación
+      </a>
+    </div>
+
+    <!-- CTA en el drawer -->
+    <div class="px-5 pb-8">
+      <a href="https://mobile.wonoma.com/#/centro/2433"
+         target="_blank" rel="noopener noreferrer"
+         class="btn-accent w-full drawer-link">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Ver Precios y Agendar
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════
+       HERO — imagen de fondo + overlay 50%
+  ═══════════════════════════════════════════ -->
+  <section class="relative min-h-screen flex items-center justify-center pt-[60px]">
+
+    <!-- Fondo -->
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+         style="background-image: url('./pics/imagen (1).jpg');"></div>
+    <!-- Overlay negro 50% -->
+    <div class="absolute inset-0 bg-black/50"></div>
+
+    <!-- Contenido centrado -->
+    <div class="relative z-10 text-center px-6 py-16 max-w-2xl mx-auto w-full">
+
+      <!-- Label -->
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm
+                  border border-white/20 rounded-full px-4 py-1.5 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+        <span class="text-white text-xs font-medium tracking-widest uppercase">
+          Palermo · Buenos Aires
+        </span>
+      </div>
+
+      <!-- Título -->
+      <h1 class="font-display text-white text-3xl sm:text-4xl md:text-5xl
+                 leading-tight tracking-wide mb-5">
+        Tu tiempo vale.<br />Tu belleza también.
+      </h1>
+
+      <!-- Subtítulo -->
+      <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md mx-auto mb-8 font-light">
+        Asesoramiento integral y atención exclusiva. Un espacio íntimo donde nos enfocamos en potenciar tu mejor versión.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="https://mobile.wonoma.com/#/centro/2433"
+           target="_blank" rel="noopener noreferrer"
+           class="btn-accent text-base px-8 py-4 rounded-2xl w-full sm:w-auto">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Ver Precios y Agendar
+        </a>
+        <a href="#galeria"
+           class="btn-outline border-white/50 text-white hover:bg-white hover:text-ink
+                  text-base px-8 py-4 rounded-2xl w-full sm:w-auto">
+          Ver trabajos
+        </a>
+      </div>
+
+      <!-- Stats rápidos -->
+      <div class="mt-12 flex items-center justify-between max-w-md mx-auto">
+  
+        <div class="flex-1 text-center">
+          <p class="font-display text-white text-2xl md:text-3xl leading-none">+4500</p>
+          <p class="text-white/50 text-[10px] md:text-xs uppercase tracking-wider mt-2">Clientas Satisfechas</p>
+        </div>
+      
+        <div class="flex-1 text-center px-4 border-x border-white/10">
+          <p class="font-display text-accent text-lg md:text-xl leading-none tracking-[0.2em] ml-[0.2em]">★★★★★</p>
+          <p class="text-white/50 text-[10px] md:text-xs uppercase tracking-wider mt-2">Reseñas Google</p>
+        </div>
+      
+        <div class="flex-1 text-center">
+          <p class="font-display text-white text-2xl md:text-3xl leading-none">100%</p>
+          <p class="text-white/50 text-[10px] md:text-xs uppercase tracking-wider mt-2">Satisfacción<br>Garantizada</p>
+        </div>
+      
+      </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 animate-bounce">
+      <svg class="w-4 h-4 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       SERVICIOS — 3 tarjetas, fondo #FAFAFA
+  ═══════════════════════════════════════════ -->
+  <section id="servicios" class="bg-surface py-20 px-5">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Encabezado -->
+      <div class="text-center mb-12 reveal">
+        <span class="inline-block bg-accent/10 text-accent text-xs font-semibold
+                     tracking-widest uppercase px-3 py-1.5 rounded-full mb-4">
+          ¿Por qué elegirnos?
+        </span>
+        <h2 class="font-display text-primary text-2xl md:text-3xl lg:text-4xl
+                   leading-tight tracking-wide">
+          Atención Premium en Palermo
+        </h2>
+      </div>
+
+      <!-- Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- Card 1 -->
+        <div class="service-card bg-white rounded-2xl p-7 reveal"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.06);">
+          <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor"
+                 stroke-width="1.5" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-ink text-base mb-2">Servicio Simultáneo</h3>
+          <p class="text-ink-soft text-sm leading-relaxed">
+            Dos o tres profesionales trabajando a la vez. Ahorrás tiempo sin sacrificar calidad.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card bg-white rounded-2xl p-7 reveal"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.06); transition-delay: 0.1s;">
+          <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor"
+                 stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-ink text-base mb-2">Ambiente Distendido</h3>
+          <p class="text-ink-soft text-sm leading-relaxed">
+            Un espacio íntimo, luminoso y relajado para que te desconectes del mundo.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card bg-white rounded-2xl p-7 reveal"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.06); transition-delay: 0.2s;">
+          <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor"
+                 stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-ink text-base mb-2">Nuestra Atención</h3>
+          <p class="text-ink-soft text-sm leading-relaxed">
+            Atención personalizada, con asesoramiento, y sistema de autogestión de turnos para rápida gestión.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA central -->
+      <div class="text-center mt-10 reveal">
+        <a href="https://mobile.wonoma.com/#/centro/2433"
+           target="_blank" rel="noopener noreferrer"
+           class="btn-accent inline-flex">
+          Ver Precios y Agendar
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       MENÚ DE SERVICIOS
+  ═══════════════════════════════════════════ -->
+  <section id="menu-servicios" class="bg-white py-20 px-5">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- Encabezado -->
+      <div class="text-center mb-12 reveal">
+        <span class="inline-block bg-accent/10 text-accent text-xs font-semibold
+                     tracking-widest uppercase px-3 py-1.5 rounded-full mb-4">
+          Lo que hacemos
+        </span>
+        <h2 class="font-display text-primary text-2xl md:text-3xl lg:text-4xl
+                   leading-tight tracking-wide">
+          Nuestros Servicios
+        </h2>
+      </div>
+
+      <!-- Acordeones -->
+      <div class="flex flex-col gap-4 reveal">
+
+        <!-- ── PESTAÑAS ── -->
+        <details class="group bg-white rounded-2xl overflow-hidden"
+                 style="box-shadow: 0 2px 16px rgba(0,0,0,0.06);">
+          <summary class="list-none cursor-pointer flex justify-between items-center
+                          px-6 py-5 border-b border-gray-200
+                          group-open:border-gray-100 transition-colors">
+            <span class="text-xs font-semibold tracking-widest uppercase text-accent">
+              Pestañas
+            </span>
+            <svg class="w-4 h-4 text-accent flex-shrink-0 transition-transform duration-300
+                        group-open:rotate-180"
+                 fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <ul class="pt-2 pb-6 px-6">
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Extensiones Estilo Wet
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Foxy Eye
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Foxy Eye Wet
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Mega Volumen
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Técnica Clásica
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Volumen Light
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Volumen Medio
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Lifting + Keratina + Tintura
+            </li>
+          </ul>
+        </details>
+
+        <!-- ── CEJAS ── -->
+        <details class="group bg-white rounded-2xl overflow-hidden"
+                 style="box-shadow: 0 2px 16px rgba(0,0,0,0.06);">
+          <summary class="list-none cursor-pointer flex justify-between items-center
+                          px-6 py-5 border-b border-gray-200
+                          group-open:border-gray-100 transition-colors">
+            <span class="text-xs font-semibold tracking-widest uppercase text-accent">
+              Cejas
+            </span>
+            <svg class="w-4 h-4 text-accent flex-shrink-0 transition-transform duration-300
+                        group-open:rotate-180"
+                 fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <ul class="pt-2 pb-6 px-6">
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Diseño de cejas con o sin Henna
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Laminado de cejas con o sin Henna
+            </li>
+          </ul>
+        </details>
+
+        <!-- ── MANOS Y NAIL ART ── -->
+        <details class="group bg-white rounded-2xl overflow-hidden"
+                 style="box-shadow: 0 2px 16px rgba(0,0,0,0.06);">
+          <summary class="list-none cursor-pointer flex justify-between items-center
+                          px-6 py-5 border-b border-gray-200
+                          group-open:border-gray-100 transition-colors">
+            <span class="text-xs font-semibold tracking-widest uppercase text-accent">
+              Manos y Nail Art
+            </span>
+            <svg class="w-4 h-4 text-accent flex-shrink-0 transition-transform duration-300
+                        group-open:rotate-180"
+                 fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <ul class="pt-2 pb-6 px-6">
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Esmaltado Semipermanente
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Kapping con semi
+              <span class="text-ink-soft text-xs ml-1">(incluye decos)</span>
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Soft Gel con semi
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Uñas esculpidas en Gel
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Corona Strass
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Francesitas / Medialuna
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Nail Art por uña
+            </li>
+          </ul>
+        </details>
+
+        <!-- ── PIES ── -->
+        <details class="group bg-white rounded-2xl overflow-hidden"
+                 style="box-shadow: 0 2px 16px rgba(0,0,0,0.06);">
+          <summary class="list-none cursor-pointer flex justify-between items-center
+                          px-6 py-5 border-b border-gray-200
+                          group-open:border-gray-100 transition-colors">
+            <span class="text-xs font-semibold tracking-widest uppercase text-accent">
+              Pies
+            </span>
+            <svg class="w-4 h-4 text-accent flex-shrink-0 transition-transform duration-300
+                        group-open:rotate-180"
+                 fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <ul class="pt-2 pb-6 px-6">
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Esmaltado semipermanente
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Spa de pies hidratante y exfoliante
+            </li>
+            <li class="py-3 border-b border-gray-100 last:border-0 text-sm text-ink leading-relaxed">
+              Esmaltado semi + Pedicura con bisturí
+            </li>
+          </ul>
+        </details>
+
+      </div>
+
+      <!-- CTA debajo del acordeón -->
+      <div class="text-center mt-12 reveal">
+        <a href="https://mobile.wonoma.com/#/centro/2433"
+           target="_blank" rel="noopener noreferrer"
+           class="btn-accent inline-flex">
+          Ver Precios y Agendar
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       GALERÍA — grid perfecto y simétrico
+  ═══════════════════════════════════════════ -->
+  <section id="galeria" class="bg-white py-20 px-5">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Encabezado -->
+      <div class="text-center mb-10 reveal">
+        <span class="inline-block bg-accent/10 text-accent text-xs font-semibold
+                     tracking-widest uppercase px-3 py-1.5 rounded-full mb-4">
+          Nuestros trabajos
+        </span>
+        <h2 class="font-display text-primary text-2xl md:text-3xl lg:text-4xl
+                   leading-tight tracking-wide">
+          Arte en cada detalle
+        </h2>
+      </div>
+
+      <!-- Grid 2 cols mobile / 4 cols desktop — aspect-square, sin superposiciones -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 reveal">
+        <div class="gallery-cell aspect-square rounded-xl overflow-hidden bg-surface">
+          <img src="./pics/imagen (2).jpeg" alt="Trabajo nail art"
+               class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="gallery-cell aspect-square rounded-xl overflow-hidden bg-surface">
+          <img src="./pics/imagen (3).jpeg" alt="Trabajo nail art"
+               class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="gallery-cell aspect-square rounded-xl overflow-hidden bg-surface">
+          <img src="./pics/imagen (4).jpeg" alt="Trabajo nail art"
+               class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="gallery-cell aspect-square rounded-xl overflow-hidden bg-surface">
+          <img src="./pics/imagen (5).jpeg" alt="Trabajo nail art"
+               class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="gallery-cell aspect-square rounded-xl overflow-hidden bg-surface">
+          <img src="./pics/imagen (6).jpeg" alt="Trabajo nail art"
+               class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="gallery-cell aspect-square rounded-xl overflow-hidden bg-surface">
+          <img src="./pics/imagen (7).jpeg" alt="Trabajo nail art"
+               class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="gallery-cell aspect-square rounded-xl overflow-hidden bg-surface">
+          <img src="./pics/imagen (8).jpeg" alt="Trabajo nail art"
+               class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="gallery-cell aspect-square rounded-xl overflow-hidden bg-surface">
+          <img src="./pics/imagen (13).jpeg" alt="Trabajo nail art"
+               class="w-full h-full object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- Ver más en Instagram -->
+      <div class="text-center mt-8 reveal">
+        <a href="https://www.instagram.com/lacoqueteria.estudio" target="_blank" rel="noopener noreferrer"
+           class="btn-outline inline-flex">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          Ver más en Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       CONTACTO — ubicación + horarios + CTA
+  ═══════════════════════════════════════════ -->
+  <section id="ubi" class="bg-surface py-20 px-5">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="flex flex-col items-center md:grid md:grid-cols-2 md:grid-rows-[auto_auto] md:items-start gap-8">
+
+        <!-- 1. Título + intro — centrado en mobile, col 2 fila 1 desktop -->
+        <div class="reveal w-full text-center md:text-left order-1 md:col-start-2 md:row-start-1" style="transition-delay: 0.05s;">
+          <span class="inline-block bg-accent/10 text-accent text-xs font-semibold
+                       tracking-widest uppercase px-3 py-1.5 rounded-full mb-4">
+            Encontranos en
+          </span>
+          <h2 class="font-display text-primary text-2xl md:text-3xl leading-snug
+                     tracking-wide mb-4">
+            Visitanos en Palermo
+          </h2>
+          <p class="text-ink-soft text-sm leading-relaxed max-w-sm mx-auto md:mx-0">
+            Nuestro estudio está en el corazón de Palermo. Un espacio diseñado
+            para que entres, te relajés y salgas sintiéndote increíble.
+          </p>
+        </div>
+
+        <!-- 2. Mapa — centrado en mobile, col 1 fila 1-2 desktop -->
+        <div class="reveal w-full order-2 md:col-start-1 md:row-start-1 md:row-span-2">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3]"
+               style="box-shadow: 0 4px 24px rgba(0,0,0,0.08);">
+            <iframe
+              src="https://maps.google.com/maps?q=Fitz%20Roy%201947,%20Palermo,%20Buenos%20Aires&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- 3. Info + CTAs — centrado en mobile, col 2 fila 2 desktop -->
+        <div class="reveal w-full order-3 md:col-start-2 md:row-start-2" style="transition-delay: 0.1s;">
+          <div class="flex flex-col gap-4 mb-7">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 bg-accent/10 rounded-xl flex-shrink-0 flex items-center justify-center">
+                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor"
+                     stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-ink font-medium text-sm">Fitz Roy 1947 (Timbre 201)</p>
+                <p class="text-ink-soft text-xs">Ciudad Autónoma de Buenos Aires</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 bg-accent/10 rounded-xl flex-shrink-0 flex items-center justify-center">
+                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor"
+                     stroke-width="1.5" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-ink font-medium text-sm">Lun — Sáb: 9:00 a 20:00 hs</p>
+                <p class="text-ink-soft text-xs">Solo con turno previo</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <a href="https://mobile.wonoma.com/#/centro/2433"
+               target="_blank" rel="noopener noreferrer"
+               class="btn-accent text-center">
+              Reservar Turno
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Fitz+Roy+1947,+Palermo,+Buenos+Aires"
+               target="_blank" rel="noopener noreferrer"
+               class="btn-outline text-center">
+              Cómo llegar
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       RESEÑAS — Carrusel infinito
+  ═══════════════════════════════════════════ -->
+  <section class="bg-surface py-20 overflow-hidden">
+
+    <!-- Encabezado -->
+    <div class="text-center mb-12 px-5 reveal">
+      <span class="inline-block bg-accent/10 text-accent text-xs font-semibold
+                   tracking-widest uppercase px-3 py-1.5 rounded-full mb-4">
+        +300 reseñas de 5 estrellas
+      </span>
+      <h2 class="font-display text-primary text-2xl md:text-3xl leading-tight tracking-wide">
+        Lo que dicen nuestras clientas
+      </h2>
+    </div>
+
+    <!-- Gradientes laterales -->
+    <div class="relative">
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-32 z-10"
+           style="background: linear-gradient(to right, #FAFAFA, transparent);"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-32 z-10"
+           style="background: linear-gradient(to left, #FAFAFA, transparent);"></div>
+
+      <!-- Track del carrusel -->
+      <div class="flex gap-6 w-max animate-scroll pl-6">
+
+        <!-- ── Set 1 ── -->
+
+        <!-- Manuela -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Excelente servicio de semi permanente! El trabajo de las chicas en mano me dura sin romperse uñas ni salirse color por 4 semanas. Muy buen servicio y calidad."
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Manuela Cóppola Goyhenespe</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Noe -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Unas genias!! La atención de todas es increíble y las uñas me las dejaron hermosísimas! Super recomendadas"
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Noe Fernandez</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Agustina -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Es la primera vez que voy. Yo me muerdo las uñas, y Eli hizo que mis manos queden prolijas y hermosas. Voy a volver 💖"
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Agustina</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Ayelén -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Un lugar super lindo, atención impecable. Me atendí con Melanie y le dedicó mucho tiempo a la preparación de la uña y a darle la forma que yo quería."
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Ayelén López</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Cindi -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Me sentí muy cómoda, las chicas muy amables y profesionales. Ofrecen servicios simultáneos. En unas semanas vuelvo!"
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Cindi</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Macarena -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Karen es una genia. Excelente labor de las chicas y sobre todo muy linda energía 🙌🏻✨ Vayan! Se los recomiendo 😉"
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Macarena</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Mili -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Fui a miles de lugares y este no tiene comparación. Las chicas son un amor, y el servicio lo hacen rapidísimo 🫶🏻 Diseño que pedís, diseño que te hacen."
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Mili Garcia Macedo</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- ── Set 2 (duplicado para loop sin cortes) ── -->
+
+        <!-- Manuela (dup) -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);" aria-hidden="true">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Excelente servicio de semi permanente! El trabajo de las chicas en mano me dura sin romperse uñas ni salirse color por 4 semanas. Muy buen servicio y calidad."
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Manuela Cóppola Goyhenespe</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Noe (dup) -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);" aria-hidden="true">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Unas genias!! La atención de todas es increíble y las uñas me las dejaron hermosísimas! Super recomendadas"
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Noe Fernandez</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Agustina (dup) -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);" aria-hidden="true">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Es la primera vez que voy. Yo me muerdo las uñas, y Eli hizo que mis manos queden prolijas y hermosas. Voy a volver 💖"
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Agustina</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Ayelén (dup) -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);" aria-hidden="true">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Un lugar super lindo, atención impecable. Me atendí con Melanie y le dedicó mucho tiempo a la preparación de la uña y a darle la forma que yo quería."
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Ayelén López</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Cindi (dup) -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);" aria-hidden="true">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Me sentí muy cómoda, las chicas muy amables y profesionales. Ofrecen servicios simultáneos. En unas semanas vuelvo!"
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Cindi</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Macarena (dup) -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);" aria-hidden="true">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Karen es una genia. Excelente labor de las chicas y sobre todo muy linda energía 🙌🏻✨ Vayan! Se los recomiendo 😉"
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Macarena</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+        <!-- Mili (dup) -->
+        <div class="bg-white rounded-2xl p-6 w-80 flex-shrink-0"
+             style="box-shadow: 0 2px 16px rgba(0,0,0,0.05);" aria-hidden="true">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-ink text-sm leading-relaxed italic mb-4">
+            "Fui a miles de lugares y este no tiene comparación. Las chicas son un amor, y el servicio lo hacen rapidísimo 🫶🏻 Diseño que pedís, diseño que te hacen."
+          </p>
+          <div>
+            <p class="text-ink text-sm font-semibold">Mili Garcia Macedo</p>
+            <p class="text-ink-soft text-xs mt-0.5">Reseña de Google</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER — Verde primario, minimalista
+  ═══════════════════════════════════════════ -->
+  <!-- ═══════════════════════════════════════════
+       FOOTER — MOBILE (< md)
+  ═══════════════════════════════════════════ -->
+  <footer class="block md:hidden bg-primary py-8 px-5">
+    <div class="flex justify-between items-center">
+
+      <!-- Lado izquierdo: isotipo + texto marca -->
+      <div class="flex items-center gap-3">
+        <img src="./pics/isotype.svg"
+             alt="La Coquetería"
+             class="h-9 w-auto object-contain"
+             draggable="false"
+             style="filter: brightness(0) saturate(100%) invert(72%) sepia(25%) saturate(500%) hue-rotate(350deg) brightness(95%);"/>
+        <div>
+          <p class="text-white/90 text-xs font-semibold tracking-wide leading-tight">La Coquetería</p>
+          <p class="text-white/35 text-xs leading-tight">© 2026</p>
+        </div>
+      </div>
+
+      <!-- Lado derecho: 3 íconos con fondo sutil -->
+      <div class="flex gap-2 items-center">
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/lacoqueteria.estudio" target="_blank" rel="noopener noreferrer"
+           aria-label="Instagram"
+           class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/10
+                  text-accent hover:bg-white/20 transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/5491168786603" target="_blank" rel="noopener noreferrer"
+           aria-label="WhatsApp"
+           class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/10
+                  text-accent hover:bg-white/20 transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </a>
+
+        <!-- Agenda / Wonoma -->
+        <a href="https://mobile.wonoma.com/#/centro/2433" target="_blank" rel="noopener noreferrer"
+           aria-label="Agendar turno"
+           class="w-10 h-10 flex items-center justify-center rounded-xl bg-accent/20
+                  text-accent hover:bg-accent/35 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="3" ry="3"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </a>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER — DESKTOP (≥ md)
+  ═══════════════════════════════════════════ -->
+  <footer class="hidden md:block bg-primary py-12 px-5">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+
+        <!-- Logo + descripción -->
+        <div>
+          <img src="./pics/logo.svg"
+               alt="La Coquetería"
+               class="h-10 w-auto object-contain mb-3"
+               draggable="false" />
+          <p class="text-white/50 text-sm leading-relaxed font-light">
+            Estudio de belleza y uñas en Palermo.<br />
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <p class="text-white/30 text-xs font-semibold tracking-widest uppercase mb-4">
+            Navegación
+          </p>
+          <ul class="flex flex-col gap-2.5">
+            <li>
+              <a href="#menu-servicios"
+                 class="text-white/55 text-sm hover:text-accent transition-colors">
+                Servicios
+              </a>
+            </li>
+            <li>
+              <a href="#galeria"
+                 class="text-white/55 text-sm hover:text-accent transition-colors">
+                Galería
+              </a>
+            </li>
+            <li>
+              <a href="#ubi"
+                 class="text-white/55 text-sm hover:text-accent transition-colors">
+                Ubicación
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Redes + contacto -->
+        <div>
+          <p class="text-white/30 text-xs font-semibold tracking-widest uppercase mb-4">
+            Seguinos
+          </p>
+          <div class="flex gap-2.5 mb-5">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/lacoqueteria.estudio" target="_blank" rel="noopener noreferrer"
+               aria-label="Instagram"
+               class="w-9 h-9 rounded-xl bg-white/8 flex items-center justify-center
+                      text-accent hover:bg-accent hover:text-white transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <!-- WhatsApp -->
+            <a href="https://wa.me/5491168786603" target="_blank" rel="noopener noreferrer"
+               aria-label="WhatsApp"
+               class="w-9 h-9 rounded-xl bg-white/8 flex items-center justify-center
+                      text-accent hover:bg-accent hover:text-white transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </a>
+            <!-- Agenda / Wonoma -->
+            <a href="https://mobile.wonoma.com/#/centro/2433" target="_blank" rel="noopener noreferrer"
+               aria-label="Agendar turno"
+               class="w-9 h-9 rounded-xl bg-white/8 flex items-center justify-center
+                      text-accent hover:bg-accent hover:text-white transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="3" ry="3"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Línea copyright — separación tonal -->
+      <div class="pt-7" style="border-top: 1px solid rgba(255,255,255,0.08);">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p class="text-white/25 text-xs">© 2026 La Coquetería</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════
+       FLOATING WHATSAPP BUTTON
+  ═══════════════════════════════════════════ -->
+
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════ -->
+  <script>
+    /* ── Drawer menu ───────────────────── */
+    const menuBtn    = document.getElementById('menu-btn');
+    const closeBtn   = document.getElementById('close-btn');
+    const drawer     = document.getElementById('menu-drawer');
+    const overlay    = document.getElementById('menu-overlay');
+    const b1 = document.getElementById('b1');
+    const b2 = document.getElementById('b2');
+    const b3 = document.getElementById('b3');
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      b1.style.transform = 'translateY(7px) rotate(45deg)';
+      b2.style.opacity   = '0';
+      b3.style.transform = 'translateY(-7px) rotate(-45deg)';
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+      b1.style.transform = '';
+      b2.style.opacity   = '';
+      b3.style.transform = '';
+    }
+
+    menuBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    overlay.addEventListener('click', closeDrawer);
+    document.querySelectorAll('.drawer-link').forEach(l =>
+      l.addEventListener('click', closeDrawer)
+    );
+
+    /* ── Reveal on scroll ──────────────── */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"bd0a9f1398944f25ba65f60d1f0d0432","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
